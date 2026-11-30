@@ -47,11 +47,11 @@ A hardened, multi-arch **Samba (SMB3)** file server container image on **Debian 
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 68.5 MB, arm64: 216.9 MB` |
-| Last verified build (UTC) | `2026-11-29` |
-| Published multi-arch digest | `dgcosenza/samba@sha256:d0e2af0d29cf3e3ab45bca3bc7638f80a5666cadfc8c1bc2c8a21e96b264b84c` |
-| GHCR mirror | `ghcr.io/dgcosenza/samba@sha256:d0e2af0d29cf3e3ab45bca3bc7638f80a5666cadfc8c1bc2c8a21e96b264b84c` |
+| Last verified build (UTC) | `2026-11-30` |
+| Published multi-arch digest | `dgcosenza/samba@sha256:8984bafb07d54b5138f7c34cfff22deecfe395e7da921b8657cbbdae14468aa0` |
+| GHCR mirror | `ghcr.io/dgcosenza/samba@sha256:8984bafb07d54b5138f7c34cfff22deecfe395e7da921b8657cbbdae14468aa0` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (32 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (31 upstream-unfixed) |
 
 **Recent upstream changes:**
 - **Samba:** `4.22.11` (`2:4.22.11+dfsg-0+deb13u1`) -> `4.22.11` (`2:4.22.11+dfsg-0+deb13u1`)
