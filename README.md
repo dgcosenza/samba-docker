@@ -23,7 +23,7 @@
 [![Last Commit](https://img.shields.io/github/last-commit/dgcosenza/samba-docker?logo=github)](https://github.com/dgcosenza/samba-docker/commits/main)
 [![Docker Pulls](https://img.shields.io/docker/pulls/dgcosenza/samba?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/samba)
 [![Docker Image Size](https://img.shields.io/docker/image-size/dgcosenza/samba/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/samba)
-[![Registries: Docker Hub + GHCR](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/samba-docker/pkgs/container/samba)
+[![Registries: Docker Hub + GHCR + GitLab](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR%20%2B%20GitLab-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/samba-docker/pkgs/container/samba)
 [![Packaging License: MIT](https://img.shields.io/badge/packaging-MIT-blue?logo=opensourceinitiative&logoColor=white)](https://github.com/dgcosenza/samba-docker/blob/main/LICENSE)
 [![Upstream License](https://img.shields.io/badge/upstream-GPL--3.0--or--later-green?logo=opensourceinitiative&logoColor=white)](https://gitlab.com/samba-team/samba/-/blob/master/COPYING)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/samba-docker?logo=github)](https://github.com/dgcosenza/samba-docker/issues)
@@ -33,6 +33,7 @@ A hardened, multi-arch **Samba (SMB3)** file server container image on **Debian 
 
 - **Docker Hub:** [`dgcosenza/samba`](https://hub.docker.com/r/dgcosenza/samba)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/samba`](https://github.com/dgcosenza/samba-docker/pkgs/container/samba) (identical signed multi-arch digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/samba`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
 - **Source Repository:** [`dgcosenza/samba-docker`](https://github.com/dgcosenza/samba-docker)
 - **Upstream Application:** [Samba](https://www.samba.org/) (`GPL-3.0-or-later`)
 
@@ -50,6 +51,7 @@ A hardened, multi-arch **Samba (SMB3)** file server container image on **Debian 
 | Last verified build (UTC) | `2026-11-30` |
 | Published multi-arch digest | `dgcosenza/samba@sha256:8984bafb07d54b5138f7c34cfff22deecfe395e7da921b8657cbbdae14468aa0` |
 | GHCR mirror | `ghcr.io/dgcosenza/samba@sha256:8984bafb07d54b5138f7c34cfff22deecfe395e7da921b8657cbbdae14468aa0` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/samba@sha256:8984bafb07d54b5138f7c34cfff22deecfe395e7da921b8657cbbdae14468aa0` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (31 upstream-unfixed) |
 
