@@ -33,7 +33,7 @@ A hardened, multi-arch **Samba (SMB3)** file server container image on **Debian 
 
 - **Docker Hub:** [`dgcosenza/samba`](https://hub.docker.com/r/dgcosenza/samba)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/samba`](https://github.com/dgcosenza/samba-docker/pkgs/container/samba) (identical signed multi-arch digest)
-- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/samba`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/samba`](https://gitlab.com/dgcosenza/containers/container_registry/13089924) (identical signed digest)
 - **Source Repository:** [`dgcosenza/samba-docker`](https://github.com/dgcosenza/samba-docker)
 - **Upstream Application:** [Samba](https://www.samba.org/) (`GPL-3.0-or-later`)
 
@@ -65,7 +65,7 @@ A hardened, multi-arch **Samba (SMB3)** file server container image on **Debian 
 
 ## Supported Tags & Tag Policy
 
-Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/samba`) and **GHCR** (`ghcr.io/dgcosenza/samba`), accompanied by an automated signed [GitHub Release](https://github.com/dgcosenza/samba-docker/releases):
+Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/samba`), **GHCR** (`ghcr.io/dgcosenza/samba`), and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/samba`), accompanied by an automated signed [GitHub Release](https://github.com/dgcosenza/samba-docker/releases):
 
 | Tag | Policy | Description |
 | --- | --- | --- |
@@ -80,6 +80,8 @@ Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/sam
 image: dgcosenza/samba:latest@sha256:<digest>
 # or via GitHub Container Registry (identical digest):
 image: ghcr.io/dgcosenza/samba:latest@sha256:<digest>
+# or via GitLab Container Registry (identical digest):
+image: registry.gitlab.com/dgcosenza/containers/samba:latest@sha256:<digest>
 ```
 
 ---
@@ -220,7 +222,7 @@ smbclient -L 127.0.0.1 -N >/dev/null 2>&1
 
 ## Supply-Chain Verification
 
-Every published digest (multi-arch index and per-architecture manifests) on both Docker Hub and GHCR is keyless-signed with **Sigstore Cosign** (GitHub OIDC), attested with **SPDX** and **CycloneDX** SBOMs, and backed by **SLSA Build L3** provenance (`actions/attest-build-provenance`).
+Every published digest (multi-arch index and per-architecture manifests) across Docker Hub, GHCR, and GitLab Container Registry is keyless-signed with **Sigstore Cosign** (GitHub OIDC), attested with **SPDX** and **CycloneDX** SBOMs, and backed by **SLSA Build L3** provenance (`actions/attest-build-provenance`).
 
 ### Verify image signature with Cosign
 
@@ -235,6 +237,12 @@ cosign verify \
   --certificate-identity-regexp="^https://github\.com/dgcosenza/samba-docker/\.github/workflows/daily\.yml@refs/heads/main$" \
   --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
   dgcosenza/samba:latest
+
+# Or against GitLab Container Registry (identical digest):
+cosign verify \
+  --certificate-identity-regexp="^https://github\.com/dgcosenza/samba-docker/\.github/workflows/daily\.yml@refs/heads/main$" \
+  --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
+  registry.gitlab.com/dgcosenza/containers/samba:latest
 ```
 
 ### Verify SPDX / CycloneDX SBOM attestations
@@ -280,7 +288,7 @@ docker buildx build --platform linux/amd64 --load -t dgcosenza/samba:local .
 1. **Preflight & upstream check:** Runs public-content checks, **Hadolint**, and **Gitleaks**; queries Debian 13 (`trixie`, `trixie-updates`, `trixie-security`) APT feeds for the latest Samba package and resolves the latest `debian:trixie-slim` digest, emitting `upstream-changes.md`.
 2. **Multi-arch no-cache rebuild:** Rebuilds natively on `linux/amd64` and `linux/arm64` runners with `--no-cache` on schedule and `apt-get upgrade`.
 3. **Smoke, Dive & vulnerability gates:** Runs [`tests/smoke.sh`](https://github.com/dgcosenza/samba-docker/blob/main/tests/smoke.sh) natively on both architectures, enforces the **Dive** efficiency gate (`>= 95%`), generates **Syft** SPDX + CycloneDX SBOMs per arch, and gates publication on **0 fixable findings of any severity** in both **Trivy** and **Grype** (scanning the SPDX SBOM).
-4. **Dual-registry publish & supply-chain signing:** Assembles the multi-arch OCI manifest index on **GHCR** (`ghcr.io/dgcosenza/samba`) and mirrors the identical digest to **Docker Hub** (`dgcosenza/samba`) with tags `latest`, `<version>`, `<version>-<YYYYMMDD>`, and `sha-<short>`; signs every digest and attaches SPDX/CycloneDX SBOM attestations via **Cosign** keyless OIDC; emits **SLSA Build L3** provenance; and publishes a signed **GitHub Release** with checksums and SBOMs.
+4. **Multi-registry publish & supply-chain signing:** Assembles the multi-arch OCI manifest index on **GHCR** (`ghcr.io/dgcosenza/samba`) and mirrors the identical digest to **Docker Hub** (`dgcosenza/samba`) and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/samba`) with tags `latest`, `<version>`, `<version>-<YYYYMMDD>`, and `sha-<short>`; signs every digest and attaches SPDX/CycloneDX SBOM attestations via **Cosign** keyless OIDC; emits **SLSA Build L3** provenance; and publishes a signed **GitHub Release** with checksums and SBOMs.
 5. **Automated documentation sync:** Commits updated `versions.json`, the README `Current Versions` block, and a dated `CHANGELOG.md` entry via `github-actions[bot]` (`[skip ci]`, validated by `public-check.sh`), then syncs the Docker Hub overview and short description.
 6. **Failure alerting:** Opens or updates a single GitHub issue labeled `ci-failure` on any `main` or scheduled failure, and auto-closes it on the next green run.
 
