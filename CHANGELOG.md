@@ -10,6 +10,20 @@ Maintained by **Daniel G. Cosenza from FNX Labs**.
 
 <!-- changelog:auto -->
 
+## [4.22.11] — 2026-12-11
+
+### Automated Daily Build
+- Verified components: Samba `4.22.11 (2:4.22.11+dfsg-0+deb13u2)`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - **Samba:** `4.22.11` (`2:4.22.11+dfsg-0+deb13u2`) -> `4.22.11` (`2:4.22.11+dfsg-0+deb13u2`)
+  - **Upstream version changed:** `no`
+  - Official Debian 13 (trixie) Samba package `2:4.22.11+dfsg-0+deb13u2` (upstream Samba `4.22.11`).
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (33 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/samba@sha256:aa9e0cfe23756f72a16fce3e8fd6c0ad7c04883eb26251ff3623abb7328450fa` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [4.22.11] — 2026-12-10
 
 ### Automated Daily Build
