@@ -57,7 +57,7 @@ done
 
 echo "Verifying authenticated SMB share listing and file read/write..."
 SHARE_LIST="$(docker exec "${CONTAINER_NAME}" smbclient -L 127.0.0.1 -U "testuser%${PASS}")"
-printf '%s\n' "${SHARE_LIST}" | grep -qw "demo"
+grep -qw "demo" <<< "${SHARE_LIST}"
 docker exec "${CONTAINER_NAME}" sh -c "printf 'hello-smb\n' > /tmp/probe.txt && smbclient //127.0.0.1/demo -U 'testuser%${PASS}' -c 'put /tmp/probe.txt probe.txt; get probe.txt /tmp/probe-out.txt' && grep -qx 'hello-smb' /tmp/probe-out.txt"
 echo "OK: Authenticated SMB read/write succeeded"
 
@@ -113,7 +113,7 @@ docker run -d --name "${RO_CONTAINER_NAME}" \
     "${IMAGE}"
 
 for i in $(seq 1 20); do
-    if docker exec "${RO_CONTAINER_NAME}" smbclient -L 127.0.0.1 -U "testuser%${PASS}" 2>/dev/null | grep -qw "rotest"; then
+    if docker exec "${RO_CONTAINER_NAME}" smbclient -L 127.0.0.1 -U "testuser%${PASS}" 2>/dev/null | grep -w "rotest" >/dev/null; then
         echo "OK: Read-only mounted /etc/samba/smb.conf mode verified"
         break
     fi

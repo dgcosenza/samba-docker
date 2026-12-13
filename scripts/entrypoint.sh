@@ -117,7 +117,7 @@ for var in "${SMB_ACCOUNT_VARS[@]}"; do
     fi
 
     # Provision Samba password (supports both smbpasswd hash lines and plaintext passwords)
-    if printf '%s' "${account_pass}" | grep -qE "^${account_name}:[0-9]+:.*:$"; then
+    if grep -qE "^${account_name}:[0-9]+:.*:$" <<< "${account_pass}"; then
         echo ">> ACCOUNT: loading pre-hashed SMB credentials for ${account_name}"
         smbpasswd -a -n "${account_name}" >/dev/null
         clean_hash="$(printf '%s' "${account_pass}" | sed 's/^[^:]*:[0-9]*://')"
@@ -158,7 +158,7 @@ if [ "${CUSTOM_SMB_CONF}" -eq 0 ]; then
         [ -z "${var}" ] && continue
         val="${!var}"
         printf '%s\n' "${val}" | sed 's/;/\n/g' >> "${SMB_CONF}"
-        if printf '%s\n' "${val}" | sed 's/;/\n/g' | grep -qiE 'fruit:time machine.*yes'; then
+        if printf '%s\n' "${val}" | sed 's/;/\n/g' | grep -iE 'fruit:time machine.*yes' >/dev/null; then
             cat >> "${SMB_CONF}" <<'TM'
    durable handles = yes
    kernel oplocks = no
