@@ -25,10 +25,10 @@
   "base_image": "debian:trixie-slim",
   "base_digest": "sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0",
   "debian_version": "13.8",
-  "build_date": "2026-12-14",
-  "built_at_utc": "2026-12-14T23:15:03Z",
-  "image_digest": "dgcosenza/samba@sha256:630bb71bed8c29fb8512b8c4658bfcd4bf77731e3c7183729f5d40726fe13d9c",
-  "ghcr_digest": "ghcr.io/dgcosenza/samba@sha256:630bb71bed8c29fb8512b8c4658bfcd4bf77731e3c7183729f5d40726fe13d9c",
+  "build_date": "2026-12-16",
+  "built_at_utc": "2026-12-16T01:30:01Z",
+  "image_digest": "dgcosenza/samba@sha256:f94f7f61532ab61bcc4c431f6bab003974ace7730ed4a6a794dd7b452f8aafd0",
+  "ghcr_digest": "ghcr.io/dgcosenza/samba@sha256:f94f7f61532ab61bcc4c431f6bab003974ace7730ed4a6a794dd7b452f8aafd0",
   "fixable_critical_high": 0,
   "unfixed_cves": [
     "CVE-2019-16224",
@@ -63,6 +63,7 @@
     "CVE-2026-86142",
     "CVE-2026-86143",
     "CVE-2026-86144",
+    "CVE-2026-91094",
     "CVE-2026-9538"
   ]
 }
