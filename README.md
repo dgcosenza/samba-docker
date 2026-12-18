@@ -45,21 +45,21 @@ A hardened, multi-arch **Samba (SMB3)** file server container image on **Debian 
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| Samba | `4.22.11 (2:4.22.11+dfsg-0+deb13u2)` |
+| Samba | `4.22.11 (2:4.22.11+dfsg-0+deb13u3)` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 68.0 MB, arm64: 212.0 MB` |
-| Last verified build (UTC) | `2026-12-17` |
-| Published multi-arch digest | `dgcosenza/samba@sha256:a73fd8e97181f5d0690e7df27f4fce1d3f0c44c5016decfe5c65268719b64797` |
-| GHCR mirror | `ghcr.io/dgcosenza/samba@sha256:a73fd8e97181f5d0690e7df27f4fce1d3f0c44c5016decfe5c65268719b64797` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/samba@sha256:a73fd8e97181f5d0690e7df27f4fce1d3f0c44c5016decfe5c65268719b64797` |
+| Last verified build (UTC) | `2026-12-18` |
+| Published multi-arch digest | `dgcosenza/samba@sha256:39ba2c58a4fca88fbc87e65e7fdfab1aedbb0f63a5ede2ed7be241d400eb7131` |
+| GHCR mirror | `ghcr.io/dgcosenza/samba@sha256:39ba2c58a4fca88fbc87e65e7fdfab1aedbb0f63a5ede2ed7be241d400eb7131` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/samba@sha256:39ba2c58a4fca88fbc87e65e7fdfab1aedbb0f63a5ede2ed7be241d400eb7131` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (36 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (35 upstream-unfixed) |
 
 **Recent upstream changes:**
-- **Samba:** `4.22.11` (`2:4.22.11+dfsg-0+deb13u2`) -> `4.22.11` (`2:4.22.11+dfsg-0+deb13u2`)
-- **Upstream version changed:** `no`
-- Official Debian 13 (trixie) Samba package `2:4.22.11+dfsg-0+deb13u2` (upstream Samba `4.22.11`).
+- **Samba:** `4.22.11` (`2:4.22.11+dfsg-0+deb13u2`) -> `4.22.11` (`2:4.22.11+dfsg-0+deb13u3`)
+- **Upstream version changed:** `yes`
+- Official Debian 13 (trixie) Samba package `2:4.22.11+dfsg-0+deb13u3` (upstream Samba `4.22.11`).
 <!-- versions:end -->
 
 ---
