@@ -29,6 +29,7 @@
 [![Upstream License](https://img.shields.io/badge/upstream-GPL--3.0--or--later-green?logo=opensourceinitiative&logoColor=white)](https://gitlab.com/samba-team/samba/-/blob/master/COPYING)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/samba-docker?logo=github)](https://github.com/dgcosenza/samba-docker/issues)
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
+[![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
 
 A hardened, multi-arch **Samba (SMB3)** file server container image on **Debian 13 (`trixie-slim`)**, featuring drop-in environment-driven user/share configuration (`ACCOUNT_*`, `UID_*`, `SAMBA_VOLUME_CONFIG_*`), clean read-only mounted `/etc/samba/smb.conf` support, `0600` password database permissions, `tini` PID 1, and functional `smbclient` healthchecks, maintained by **Daniel G. Cosenza from FNX Labs**.
 
@@ -74,6 +75,8 @@ Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/sam
 | `sha-<short>` | **Immutable** | Packaging repository Git commit tag. |
 | `<version>` (e.g. `4.22.11`) | Moving | Latest verified Debian 13 security rebuild of that Samba release. |
 | `latest` | Moving | Latest verified build tracking the newest official Debian 13 Samba package. |
+
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
 
 **Production pinning:** Pin by immutable registry digest rather than an unpinned moving tag:
 
