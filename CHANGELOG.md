@@ -19,9 +19,8 @@ Maintained by **Daniel G. Cosenza from FNX Labs**.
   - **Samba:** `4.22.11` (`2:4.22.11+dfsg-0+deb13u3`) -> `4.22.11` (`2:4.22.11+dfsg-0+deb13u3`)
   - **Upstream version changed:** `no`
   - Official Debian 13 (trixie) Samba package `2:4.22.11+dfsg-0+deb13u3` (upstream Samba `4.22.11`).
-- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (37 upstream-unfixed).
-- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/samba@sha256:2ab75e9d61720170a61b30be505d416659a7737c0fd160de572a064552be7602` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
-
+- CVEs resolved since previous scan: `CVE-2026-135109`.
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/samba@sha256:fa5bf7581f2ea9f919ff71c73ad90af90d6fa8204b302cde0b9ea5fb34eddccb` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
 ---
 
 ## [4.22.11] — 2026-12-21
