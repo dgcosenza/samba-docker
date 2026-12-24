@@ -50,10 +50,10 @@ A hardened, multi-arch **Samba (SMB3)** file server container image on **Debian 
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 68.0 MB, arm64: 212.0 MB` |
-| Last verified build (UTC) | `2026-12-23` |
-| Published multi-arch digest | `dgcosenza/samba@sha256:9e33ad335be716090551397bb8097964e696407fee1489e1af2f959eabbd2b69` |
-| GHCR mirror | `ghcr.io/dgcosenza/samba@sha256:9e33ad335be716090551397bb8097964e696407fee1489e1af2f959eabbd2b69` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/samba@sha256:9e33ad335be716090551397bb8097964e696407fee1489e1af2f959eabbd2b69` |
+| Last verified build (UTC) | `2026-12-24` |
+| Published multi-arch digest | `dgcosenza/samba@sha256:c6c76eb72b84b330d6cd527b49ecdc23396098cf20c96725a8ec4349c65df78a` |
+| GHCR mirror | `ghcr.io/dgcosenza/samba@sha256:c6c76eb72b84b330d6cd527b49ecdc23396098cf20c96725a8ec4349c65df78a` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/samba@sha256:c6c76eb72b84b330d6cd527b49ecdc23396098cf20c96725a8ec4349c65df78a` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (39 upstream-unfixed) |
 
