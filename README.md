@@ -31,6 +31,8 @@
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
 [![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
 
+> **What it is for (Cloud, Docs & Files):** SMB3 network file server for sharing directories seamlessly with Windows, macOS, and Linux clients on your LAN using simple environment-driven configuration.
+
 A hardened, multi-arch **Samba (SMB3)** file server container image on **Debian 13 (`trixie-slim`)**, featuring drop-in environment-driven user/share configuration (`ACCOUNT_*`, `UID_*`, `SAMBA_VOLUME_CONFIG_*`), clean read-only mounted `/etc/samba/smb.conf` support, `0600` password database permissions, `tini` PID 1, and functional `smbclient` healthchecks, maintained by **Daniel G. Cosenza from FNX Labs**.
 
 - **Docker Hub:** [`dgcosenza/samba`](https://hub.docker.com/r/dgcosenza/samba)
@@ -76,7 +78,7 @@ Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/sam
 | `<version>` (e.g. `4.22.11`) | Moving | Latest verified Debian 13 security rebuild of that Samba release. |
 | `latest` | Moving | Latest verified build tracking the newest official Debian 13 Samba package. |
 
-**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays - see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
 
 **Production pinning:** Pin by immutable registry digest rather than an unpinned moving tag:
 
@@ -175,18 +177,18 @@ Drop-in compatible with the `ServerContainers/samba` env-driven scheme:
 
 | Variable | Description | Default |
 | --- | --- | --- |
-| `ACCOUNT_<user>` | Create Samba user with plaintext password or pre-hashed `smbpasswd` entry (scrubbed from env before `exec smbd`) | — |
+| `ACCOUNT_<user>` | Create Samba user with plaintext password or pre-hashed `smbpasswd` entry (scrubbed from env before `exec smbd`) | - |
 | `UID_<user>` | Numeric UID (and matching primary GID) for `<user>` | Auto |
-| `GROUPS_<user>` | Comma-separated supplementary groups for `<user>` | — |
-| `GROUP_<name>` | Create group `<name>` with the given GID | — |
-| `SAMBA_VOLUME_CONFIG_<id>` | Semicolon- or newline-delimited share stanza (when `/etc/samba/smb.conf` is not mounted `:ro`) | — |
+| `GROUPS_<user>` | Comma-separated supplementary groups for `<user>` | - |
+| `GROUP_<name>` | Create group `<name>` with the given GID | - |
+| `SAMBA_VOLUME_CONFIG_<id>` | Semicolon- or newline-delimited share stanza (when `/etc/samba/smb.conf` is not mounted `:ro`) | - |
 | `SAMBA_CONF_SERVER_ROLE` | Global `server role` | `standalone server` |
 | `SAMBA_CONF_WORKGROUP` | Global `workgroup` | `WORKGROUP` |
 | `SAMBA_CONF_SERVER_STRING` | Global `server string` | `Samba Server` |
 | `SAMBA_CONF_MAP_TO_GUEST` | Global `map to guest` | `Bad User` |
 | `SAMBA_CONF_LOG_LEVEL` | Global `log level` | `1` |
-| `SAMBA_GLOBAL_STANZA` | Semicolon-separated extra `[global]` directives | — |
-| `SAMBA_GLOBAL_CONFIG_<key>` | Individual `[global]` setting (`_SPACE_` -> space, `_COLON_` -> `:`) | — |
+| `SAMBA_GLOBAL_STANZA` | Semicolon-separated extra `[global]` directives | - |
+| `SAMBA_GLOBAL_CONFIG_<key>` | Individual `[global]` setting (`_SPACE_` -> space, `_COLON_` -> `:`) | - |
 | `DISABLE_FRUIT_DEFAULTS` | Strip macOS `vfs_fruit` defaults when set | Unset |
 | `MODEL` | macOS / Avahi model identifier (`fruit:model`) | `TimeCapsule` |
 | `NETBIOS_DISABLE` | Disable `nmbd` and NetBIOS when set | Unset |
@@ -300,7 +302,7 @@ docker buildx build --platform linux/amd64 --load -t dgcosenza/samba:local .
 
 ## Design Decisions
 
-- **Debian 13 (`trixie-slim`) native packages:** Installs `samba`, `smbclient`, `wsdd2`, `avahi-daemon`, and `tini` directly from official Debian 13 repositories — no custom compilation of archived `wsdd2` tarballs required.
+- **Debian 13 (`trixie-slim`) native packages:** Installs `samba`, `smbclient`, `wsdd2`, `avahi-daemon`, and `tini` directly from official Debian 13 repositories - no custom compilation of archived `wsdd2` tarballs required.
 - **Clean read-only `smb.conf` support:** Detects read-only `/etc/samba/smb.conf` mounts and preserves them verbatim while still provisioning users and enforcing `0600` credentials.
 - **Hadolint `DL3008` ignore:** Daily `--no-cache` security rebuilds intentionally pull the newest Debian 13 security updates via `apt-get`.
 - **Dive `highestUserWastedPercent: 0.15`:** Overall image efficiency remains strictly gated at `>= 95%`. Because daily `apt-get -y upgrade` overwrites ~5 MB of `debian:trixie-slim` base files against a compact Samba layer, `highestUserWastedPercent` is tuned to `0.15` rather than squashing away shared Debian base layers.
@@ -311,8 +313,8 @@ docker buildx build --platform linux/amd64 --load -t dgcosenza/samba:local .
 
 This repository follows a clear packaging-vs-upstream license split:
 
-- **Container packaging, entrypoint scripts, CI workflows, and documentation (`packaging: MIT`):** Licensed under the [MIT License](https://github.com/dgcosenza/samba-docker/blob/main/LICENSE) — copyright **Daniel G. Cosenza from FNX Labs**.
-- **Bundled upstream software — Samba (`upstream: GPL-3.0-or-later`):** Copyright the Samba Team — licensed under the [GNU General Public License v3.0 or later](https://gitlab.com/samba-team/samba/-/blob/master/COPYING).
+- **Container packaging, entrypoint scripts, CI workflows, and documentation (`packaging: MIT`):** Licensed under the [MIT License](https://github.com/dgcosenza/samba-docker/blob/main/LICENSE) - copyright **Daniel G. Cosenza from FNX Labs**.
+- **Bundled upstream software - Samba (`upstream: GPL-3.0-or-later`):** Copyright the Samba Team - licensed under the [GNU General Public License v3.0 or later](https://gitlab.com/samba-team/samba/-/blob/master/COPYING).
 
 Full third-party notices are maintained in [`THIRD-PARTY-NOTICES.md`](https://github.com/dgcosenza/samba-docker/blob/main/THIRD-PARTY-NOTICES.md). Release history is maintained in [`CHANGELOG.md`](https://github.com/dgcosenza/samba-docker/blob/main/CHANGELOG.md).
 
