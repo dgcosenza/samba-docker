@@ -1,1 +1,1 @@
-Hardened Samba (SMB3) file server on Debian 13 (trixie) with env-driven setup and daily CVE gates.
+Samba SMB3 LAN file server for Windows, macOS & Linux shares. Hardened Debian 13, 0 fixable CVEs.
